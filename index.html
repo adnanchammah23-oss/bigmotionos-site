@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Big Motion is a game-inspired Mac app for organizing personal goals, plans, projects, and quick notes. Currently in private Mac testing.">
+<meta name="theme-color" content="#101612">
+<title>Big Motion — A personal workspace for Mac</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #101612;
+  --panel: #19221b;
+  --line: #354238;
+  --text: #f4f3e9;
+  --muted: #b8c4b7;
+  --lime: #d7f58b;
+  --ink: #172013;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, sans-serif; }
+a { color: inherit; text-underline-offset: .25em; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-offset: 5px; }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+header .wrap, footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+header { border-bottom: 1px solid var(--line); }
+header .wrap { min-height: 74px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 780; letter-spacing: -.03em; white-space: nowrap; }
+.mark { width: 29px; aspect-ratio: 1; display: grid; place-items: center; background: var(--lime); color: var(--ink); border-radius: 8px; font-size: 20px; line-height: 1; }
+nav { display: flex; gap: clamp(12px, 3vw, 32px); font-size: .875rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover, footer a:hover { color: var(--lime); }
+.hero { padding-block: clamp(58px, 10vw, 130px) clamp(52px, 8vw, 104px); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 84px); }
+.eyebrow, .sample h2 { font: 650 .72rem/1.4 ui-monospace, monospace; letter-spacing: .15em; text-transform: uppercase; }
+.eyebrow { color: var(--lime); margin: 0 0 18px; }
+h1, .contact h2 { margin: 0; font-weight: 760; line-height: .98; letter-spacing: -.075em; }
+h1 { font-size: clamp(3.3rem, 7.1vw, 6.6rem); }
+h1 span { color: var(--lime); }
+.lead { max-width: 32rem; margin: 24px 0; color: var(--muted); font-size: clamp(1rem, 1.75vw, 1.2rem); }
+.button { display: inline-flex; align-items: center; gap: 16px; min-height: 48px; padding: 10px 17px; background: var(--lime); border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 750; }
+.button:hover { background: #e5ffae; }
+.status { color: var(--muted); margin: 16px 0 0; font-size: .88rem; }
+.status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 2px 0; border-radius: 50%; background: var(--lime); }
+.sample { position: relative; padding: clamp(16px, 3vw, 29px); border: 1px solid #485747; border-radius: 19px; background: radial-gradient(ellipse at top right, #3a4b2c, transparent 68%), var(--panel); box-shadow: 0 22px 65px #0004; }
+.sample h2 { color: var(--muted); margin: 0 0 17px; }
+.switcher { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding: 5px; border: 1px solid var(--line); border-radius: 9px; background: #121a13; }
+.switcher button { appearance: none; border: 0; border-radius: 5px; padding: 8px 3px; background: transparent; color: var(--muted); font: inherit; font-size: .8rem; cursor: pointer; }
+.switcher button:hover { color: var(--text); }
+.switcher button[aria-pressed="true"] { background: var(--lime); color: var(--ink); font-weight: 760; }
+.card { margin-top: 13px; min-height: 218px; padding: clamp(16px, 3vw, 24px); border: 1px solid var(--line); border-radius: 11px; background: #172018; }
+.card h3 { margin: 0 0 13px; font-size: clamp(1.3rem, 3vw, 1.85rem); line-height: 1.1; letter-spacing: -.045em; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.card li { display: flex; gap: 11px; align-items: center; padding-block: 10px; border-top: 1px solid var(--line); color: var(--muted); }
+.card li::before { content: ""; width: 8px; height: 8px; flex: 0 0 8px; background: var(--lime); transform: rotate(45deg); border-radius: 2px; }
+.features { border-block: 1px solid var(--line); padding-block: 42px 50px; }
+.features h2 { margin: 0 0 24px; font-size: clamp(1.65rem, 4vw, 2.45rem); letter-spacing: -.055em; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.grid article { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.grid h3 { color: var(--lime); margin: 0 0 7px; font-size: 1rem; }
+.grid p { color: var(--muted); margin: 0; font-size: .94rem; }
+.contact { padding-block: clamp(50px, 9vw, 98px); }
+.contact h2 { font-size: clamp(2.5rem, 6vw, 4.6rem); }
+.contact p { color: var(--muted); margin: 18px 0; }
+footer { border-top: 1px solid var(--line); color: var(--muted); }
+footer .wrap { min-height: 74px; font-size: .88rem; }
+.skip { position: absolute; inset: 10px auto auto 10px; transform: translateY(-160%); background: var(--lime); color: var(--ink); padding: 9px; z-index: 1; }
+.skip:focus { transform: none; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 390px) {
+  .wrap { width: calc(100% - 32px); }
+  .grid { grid-template-columns: 1fr; }
+  footer .wrap { flex-wrap: wrap; padding-block: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#main"><span class="mark" aria-hidden="true">↗</span>Big Motion</a>
+    <nav aria-label="Main navigation">
+      <a href="#product">Product</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="headline">
+    <div>
+      <p class="eyebrow">A personal workspace for Mac</p>
+      <h1 id="headline">Give your plans <span>room to move.</span></h1>
+      <p class="lead">Big Motion is a game-inspired productivity app for organizing personal goals, plans, projects, and quick notes.</p>
+      <a class="button" href="#product">Explore the product <span aria-hidden="true">↓</span></a>
+      <p class="status">Currently in private Mac testing</p>
+    </div>
+    <section class="sample" aria-labelledby="sample-title">
+      <h2 id="sample-title">Sample workspace</h2>
+      <div class="switcher" role="group" aria-label="Choose a sample view" hidden>
+        <button type="button" aria-controls="sample-view" aria-pressed="true">Goals</button>
+        <button type="button" aria-controls="sample-view" aria-pressed="false">Plans</button>
+        <button type="button" aria-controls="sample-view" aria-pressed="false">Projects</button>
+        <button type="button" aria-controls="sample-view" aria-pressed="false">Notes</button>
+      </div>
+      <div class="card" id="sample-view" aria-live="polite">
+        <h3>Learn to sketch</h3>
+        <ul>
+          <li>Practice basic shapes</li>
+          <li>Draw from a reference</li>
+          <li>Finish a sketchbook page</li>
+        </ul>
+      </div>
+    </section>
+  </section>
+  <section class="features" id="product" aria-labelledby="product-title">
+    <div class="wrap">
+      <h2 id="product-title">From the big picture to a quick note</h2>
+      <div class="grid">
+        <article><h3>Goals</h3><p>Write down what you want to work toward.</p></article>
+        <article><h3>Plans</h3><p>Lay out the steps you want to take.</p></article>
+        <article><h3>Projects</h3><p>Give ongoing work a place of its own.</p></article>
+        <article><h3>Quick notes</h3><p>Capture a thought while it’s fresh.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact Big Motion</h2>
+    <p>For questions about the app, email us.</p>
+    <a class="button" href="mailto:ceo@bigmotionos.com">ceo@bigmotionos.com <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<footer><div class="wrap"><span>Big Motion</span><span>bigmotionos.com</span></div></footer>
+<script>
+const examples = {
+  Goals: ["Learn to sketch", ["Practice basic shapes", "Draw from a reference", "Finish a sketchbook page"]],
+  Plans: ["Saturday sketch session", ["Pick a subject", "Set aside half an hour", "Try two compositions"]],
+  Projects: ["Make a field sketchbook", ["Gather materials", "Bind the pages", "Test the paper outdoors"]],
+  Notes: ["Ideas to come back to", ["Try a softer pencil", "Sketch at the park", "Look for a pocket-size notebook"]]
+};
+const switcher = document.querySelector(".switcher");
+const buttons = [...switcher.querySelectorAll("button")];
+const view = document.getElementById("sample-view");
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    const [title, items] = examples[button.textContent];
+    for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+    view.querySelector("h3").textContent = title;
+    view.querySelector("ul").replaceChildren(...items.map(item => {
+      const row = document.createElement("li");
+      row.textContent = item;
+      return row;
+    }));
+  });
+}
+switcher.hidden = false;
+</script>
+</body>
+</html>
